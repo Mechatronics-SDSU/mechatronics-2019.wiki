@@ -1,2 +1,5 @@
-Welcome to the mechatronics-2019 wiki!
+# Welcome to the Mechatronics 2019 RoboSub wiki!
+
+***
+
 
