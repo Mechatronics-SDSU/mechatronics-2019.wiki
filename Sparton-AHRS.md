@@ -31,9 +31,10 @@ Initializes connection with the AHRS device at a baud rate of 115200.
 
 > get_raw_magnetics(self)
 ```
-        Send request to get the raw magnetics from the magnetometers (Mx, My,
+Send request to get the raw magnetics from the magnetometers (Mx, My,
         and Mz). These are raw sensor readings and do not yet have any
-        calibration.
+        calibration. Note that this function is really only used for test purposes.
+        NOT PRACTICAL FOR OFFICIAL USE.
 
         Reference: Software-Interface-Manual page 38
 
@@ -45,9 +46,61 @@ Initializes connection with the AHRS device at a baud rate of 115200.
          Parameters:
             N/A
         Returns:
-            N/A
-        '''
+            raw_magnetics: 6-byte list of raw magnetics.      
 ```
+> get_true_heading(self)
+```
+Send request to get the true heading. True heading is the magnetic
+        heading.
+
+        Reference: Software-Interface-Manual page 38.
+
+        Send: 3 Bytes (0xA4, 0x02, 0xA0)
+
+        Responds: 5 Bytes <0xA4, 0x02, <Heading as a 16-bit signed integer>,
+                            0xA0)
+        Heading (degrees) = 16-bit Heading value * (360/4096)
+        Heading Range = 0.0 to + 359.9
+
+        Returns:
+            true_heading: The true heading in degrees from 0.0 to 359.9. If the
+                            data could not be received, return an empty list.
+```
+
+> get_pitch_roll(self)
+```
+        Send request and receive data to get the pitch and roll of the platform.
+
+        Reference: Sofware-Inference-Manual page 42.
+
+        Send: 3 Bytes (0xA4, 0x06, 0xA0)
+
+        Response: 7 Bytes (0xA4, 0x06, Pitch, Roll as 16-bit signed integers, 0xA0)
+
+        Pitch(in degrees) = (Response) * 90/4096
+        Pitch Range: -90 to +90
+
+        Roll (in degrees) = (Response) * 180/4096
+        Acceleration Vector Roll Range = -180 to 180
+
+        Returns:
+            pitch_roll: A list containing the pitch and roll
+```
+
+> _unpack(self, data_type)
+```
+        Read in the transmission from AHRS and extract all the bytes of the
+        packet.
+
+        Parameters:
+            datatype: The type of data being read. Note: This should be one of
+                    the keys in the locationArray(see constructor)
+        Returns:
+            ahrs_data_in: The raw data packet of the given data type. If there is
+                        an error reading the data, return None. If there are no
+                        datapacket to be read, return an empty list of data.
+```
+
 ## Class AHRS
 Communicate with the AHRS module and receive the necessary data need for
 autonomy. Publish data to sensor hub to be routed to the mission planner and
@@ -68,3 +121,18 @@ Initialize communcication path with the Sparton AHRS.
                         board.
 
 ```
+
+> run(self)
+```
+
+        Continually request data from the AHRS merger board and publish it to
+        MechOS network over topic "AHRS_DATA".
+
+        Parameters:
+            N/A
+
+        Returns:
+            N/A
+        
+```
+ 
