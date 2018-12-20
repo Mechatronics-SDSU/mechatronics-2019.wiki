@@ -114,14 +114,27 @@ ahrs.run() #runs a continuous while loop
 ```
 > \_\_init\_\_(self, com_port)
 ```
-Initialize communcication path with the Sparton AHRS.
+Initialize communcication path with the Sparton AHRS and MechOS node publisher to transmit data throughout system.
 
         Parameters:
             com_port: The serial communication port communicating with the AHRS
                         board.
 
 ```
+> receiveSensorData(self)
+```
 
+        Receive the AHRS roll, pitch, and yaw data from the sparton ahrs module.
+
+        Parameters:
+            N/A
+
+        Returns:
+            [yaw, pitch, roll]: List of roll, pitch, yaw data. This is only returned
+                    if the data is received properly.
+
+            False: If data is not received properly, return false
+```
 > run(self)
 ```
 
