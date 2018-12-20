@@ -121,7 +121,7 @@ Initialize communcication path with the Sparton AHRS and MechOS node publisher t
                         board.
 
 ```
-> receiveSensorData(self)
+> receive_sensor_data(self)
 ```
 
         Receive the AHRS roll, pitch, and yaw data from the sparton ahrs module.
