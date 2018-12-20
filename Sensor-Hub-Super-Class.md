@@ -12,3 +12,64 @@ The SensorHub Super Class is used to provide a common organization structure for
     * After data has been received from a sensor (and possibly processed/filtered), it should be published over the MechOS network. Note that this function should NOT be overridden because the SensorHub super class will take what is stored in data, automatically package it up using the ProtoFactory, and publish it over the mechOS network.
 * Run
     * Since data should be gathered from each sensor continuously at some given rate, and distributed to other running systems, a run function should be implemented. The run method is a continuous running process in the sensor's script that simply calls to receive sensor data, possibly process it, and lastly publishes it.
+
+# SensorHub Class Reference
+
+> __init__(self)
+```
+        The constructor for sensor nodes should be overriden. In the constructor,
+        a MechOS node should be defined to emit the sensor data. Also connections
+        (such as serial) should be established with the physical sensors.
+
+        Global (parent values) should be initialized.
+            type: The type of data that will be sent. Check protobuf for type
+                    name.
+            data: array that stores sensor output
+            publisher: A MechOS publisher object to be overriden in class. This
+                        publisher should emit the sensor data.
+
+        Parameters:
+            N/A
+        Returns:
+            N/A
+```
+
+> receive_sensor_data(self)
+```
+        This method should be overriden. This method is used to collect the sensor
+        data from the system (ex: Use Serial communication to collect IMU data).
+        The data should be collected and stored in the global data variable.
+
+        Parameters:
+            N/A
+        Returns:
+            N/A
+```
+
+> publish_data(self)
+```
+        This method should NOT be overriden. This method takes the sensor data
+        stored in the global "data" attribute, packages it with the standard
+        protobuf message protocol defined, and publishes the data the the MechOS
+        system.
+
+        Parameters:
+            N/A
+
+        Returns:
+            True: If data was published successfully
+            False: Otherwise
+```
+> run(self)
+```
+        This method should be overriden. The goal of this method is to run as
+        a single process in a script. This method should continually collect sensor
+        data from the system and pubhish it to the MechOS system. If any errors
+        are encounter, they should be logged.
+
+        Parameters:
+            N/A
+
+        Returns:
+            N/A
+```
