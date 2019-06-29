@@ -6,7 +6,7 @@ For a general overview of how the backplane integrates with the AUV system, plea
 
 Communication from the main computer to the backplane works through a single serial communication port.  Since the backplane has the ability to send data (such as critical interrupts) without any requests being performed, requests and responses to the backplane are done in separate threads. One of the threads handles collecting, unpacking, and queuing responses received from the backplane. The main backplane handler thread will perform request for actuator control and request for sensor data, pop available data from the backplane_data_queue, and route any data for processing to other threads for processing.
 
-![General Architecture for Backplane.py]("Backplane Handler.png")
+![](Backplane Handler.png)
 
 ## Class  Backplane\_Requests
 
