@@ -1,7 +1,8 @@
 # Welcome to the Mechatronics 2019 RoboSub wiki!
 
 ***
-## Using this Wiki
-This Wiki provides all of the documentation for the software of the Robosub. Each script has a corresponding documentation page describing the functionality of the program, its implementation, and how to use it. Each script should also describe the theory used within programs in terms of autonomy, navigation, filtering, etc.
+## This Wiki
+This Wiki provides all of the documentation for the software and concepts of the SDSU Mechatronics Autonomous Underwater Vechicle (AUV) Perseverance. This includes the software architecture, how to operate the vehicle, and algorithms used. If you are a developer working on Perseverance, please be sure to document your work in this Wiki.
+
 
 
