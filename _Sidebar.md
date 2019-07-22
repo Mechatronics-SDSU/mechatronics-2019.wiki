@@ -1,4 +1,5 @@
 - [Home](https://github.com/Mechatronics-SDSU/mechatronics-2019/wiki)
+- [Documentation Guidelines](https://github.com/Mechatronics-SDSU/mechatronics-2019/wiki/Software-Documentation-Tutorial)
 - [Sensors]()
   - [Backpland/SIB]()
   - [Sparton AHRS]()
