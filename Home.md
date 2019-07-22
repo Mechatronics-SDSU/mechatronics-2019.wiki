@@ -1,4 +1,4 @@
-# Welcome to the Mechatronics 2019 RoboSub wiki!
+# Welcome to the Mechatronics 2019 RoboSub Wiki Documentation
 
 ***
 ## This Wiki
