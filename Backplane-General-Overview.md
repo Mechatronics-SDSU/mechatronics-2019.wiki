@@ -2,7 +2,7 @@
 
 ### General Description
 
-The backplane on the Perseverance AUV deals with the communication process and data packaging/routing of various sensors and actuator that help the AUV navigate. Primarily, the backplane allows the on-board computer to  communicate using serial communication to the sensors and actuators.
+The backplane on the Perseverance AUV deals with the communication process and data packaging/routing of various sensors and actuator that help the AUV navigate. Primarily, the backplane allows the on-board computer to  communicate using serial communication to the sensors and actuators. Currently, the backplane only supplies the pressure depth transducer data to aquire the depth of the vehicle.
 
 ### Communication Protocol with Backplane
 
