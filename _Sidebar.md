@@ -9,3 +9,5 @@
 - [Computer Vision]()
   - [Capturing images]()
   - [Vision algorithms]()
+    -[Darknet/YOLO]()
+    -[SolvePnP](https://github.com/Mechatronics-SDSU/mechatronics-2019/wiki/Camera-Calibration-and-Pose-Estimation-with-OpenCV)
