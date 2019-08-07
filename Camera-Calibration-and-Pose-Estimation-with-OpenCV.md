@@ -4,8 +4,11 @@
 This page details how to properly find the camera matrix, distortion matrix, and how to optimize those matrices for further operations regarding the pose. The camera matrix and distortion matrix values stored in the xmlrpc server on the GitHub are for the PointGrey camera installed in Percy for the 2019 Robosub Competition. Key items to note for calibration:
 
 1. The more images used for calibrating, the more accurate the calibration becomes. Around 35-50 images were taken and used everytime Mechatronics team members ran a calibration for the 2019 Competition, as opposed to the 10 images OpenCV recommends.
+
 1. You need to run a new calibration for each camera. For example, the calibration script needs to be run again for the Logitech C920s, with a separate set of images taken with the C920s. If a different PointGrey is being used, it is not necessary to retake all the images and rerun the calibration, but it is recommended. Basically, if a different camera type is being used, definitely take images and run the calibration script. If a new camera of the same type is being used, this process is just a recommendation and not a necessity.
+
 1. Hold the chessboard in as many different orientations and poses as possible for better data. Closer to the camera, further away from the camera, vertical, horizontal, diagonal, tilted forward/backwards, sideways, etc. Take pictures with it to the left of the camera's center, right of the camera's center, top left, top right, etc. The more varied poses you give the camera, the better results you will receive.
+
 1. Make sure your distance units are tracked properly. The chessboard squares used to calibrate Percy's cameras were in inches, so the pose values returned were in inches. In the code, these values were then converted to feet. Other teams at competition had larger chessboards, with each square measuring to about a foot on both sides. Make sure units are consistent.
 
 # **POSE ESTIMATION**
