@@ -19,4 +19,4 @@ This page details how to properly find the camera matrix, distortion matrix, and
 
 ## **Interpreting Rotation and Translation Data**
 
-# **Maintaining the Code**
+# **MAINTAINING THE CODE**
