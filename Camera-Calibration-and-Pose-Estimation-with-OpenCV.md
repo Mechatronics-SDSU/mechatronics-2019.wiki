@@ -24,15 +24,22 @@ ret is a boolean variable which specifies whether or not you have a value. rvec 
 
 ## **Setting Object Points**
 
-Setting 3-D points basically amounts to creating a 2-D numpy array, where each sub array is a numpy array of three elements: an object's x-coordinate in 3D space, y-coordinate in 3D space, and z-coordinate in 3D space. Typically for pose estimation problems, the object is treated as a 2D object by looking at it facing forward, and all z-coordinates are set to zeros. Exceptions may exist, where parts of the object are further pushed back than the rest, but these cases are rare and it is better to avoid them. Usually, the origin point, (0,0) is set either in the top left corner of the object, or the dead center. For the 2019 RoboSub competition, they were typically set in the center. An example of setting 3D objects for the square shown below would be:
+Setting 3-D points basically amounts to creating a 2-D numpy array, where each sub array is a numpy array of three elements: an object's x-coordinate in 3-D space, y-coordinate in 3-D space, and z-coordinate in 3-D space. Typically for pose estimation problems, the object is treated as a 2-D object by looking at it facing forward, and all z-coordinates are set to zeros. Exceptions may exist, where parts of the object are further pushed back than the rest, but these cases are rare and it is better to avoid them. Usually, the origin point, (0,0) is set either in the top left corner of the object, or the dead center. For the 2019 RoboSub competition, they were typically set in the center. An example of setting 3-D objects for the 4 inch by 4 inch square shown below would be:
 
 ![Example Square](/https://www.instructorweb.com/images/lesson/square.jpg)
 
 ```python
 object_points = np.array([[-2.0, -2.0, 0.0], [-2.0, 2.0, 0.0], [0.0, 0.0, 0.0], [2.0, -2.0, 0.0], [2.0, 2.0, 0.0]])
 ```
+
+These points correspond to the top left corner, bottom left corner, center, top right corner, and bottom right corner respectively. The x coordinates go from negative to positive left to right, while the y coordinates go from negative to positive top to bottom.
+
 ## **Setting Image Points**
 
+Setting 2-D image points also amounts to setting a 2-D numpy array. However, this time, each sub-array only contains two elements: the x coordinate inside the image, and the y coordinate inside the image. These must be pixel coordinates present in the image. Essentially, the corners and the center coordinates that were set in the example above have exact pixel locations inside the image, and in order to calculate the proper pose, those pixel values must be used. The programmer gets to choose their 3 dimensional points. They can choose what values those points come out to, and where they are. However, the 2 dimensional points are not up to the programmer's discretion, and must be the pixel locations of the programmer's chosen points within the image.
+
 ## **Interpreting Rotation and Translation Data**
+
+After setting the points, and calling the solvePnP function, the programmer now has rvec and tvec as return values at their disposal. tvec is a 3 element translation vector, where tvec[0] is the object's x direction away from the center of the camera's lens, tvec[1] is the object's y direction away from the center of the camera lens, and tvec[2] is the object's z direction away from the center of the camera lens. The rotation vector rvec is a 3 element vector which represents what to rotate the camera by to get to the object. The Rodrigues() method can be used on this rvec to pull a 3 by 3 element matrix. Unfortunately, not enough time was left to explore further functionality of the rotation vector or matrix. However, it can be confirmed that the individual elements of rvec **DO NOT** represent yaw, pitch, and roll.
 
 # **MAINTAINING THE CODE**
