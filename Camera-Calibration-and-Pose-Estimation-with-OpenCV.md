@@ -19,6 +19,9 @@ In order to correctly calculate the object's pose with respect to the camera, si
 ```python
 ret, rvec, tvec = cv2.solvePnP(object_points, image_points, cam_matrix, dist_matrix)
 ```
+
+ret is a boolean variable which specifies whether or not you have a value. rvec and tvec are your rotation and translation vectors; essentially, the pose of your object. object_points refers to the numpy array of 3-D coordinates specified by the programmer. It gives us the location of the objects in the real world. image_points refers to their corresponding location inside the image. This is usually specified in pixels. cam_matrix and dist_matrix are the matrices returned from the calibration step specified above. They must be plugged in to this function. As shown above, calculating object pose isn't terribly difficult, but setting up coordinates properly to accurately gauge distance away from the camera can be quite challenging.
+
 ## **Setting Object Points**
 
 ## **Setting Image Points**
