@@ -14,6 +14,11 @@ This page details how to properly find the camera matrix, distortion matrix, and
 
 # **POSE ESTIMATION**
 
+In order to correctly calculate the object's pose with respect to the camera, simply call the solvePnP function like this:
+
+```python
+ret, rvec, tvec = cv2.solvePnP(object_points, image_points, cam_matrix, dist_matrix)
+```
 ## **Setting Object Points**
 
 ## **Setting Image Points**
