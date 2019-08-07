@@ -1,6 +1,8 @@
 # **CAMERA CALIBRATION**
 
-    OpenCV provides an opensource script for calibrating the cameras in Python which can be found here: https://docs.opencv.org/master/dc/dbb/tutorial_py_calibration.html. This page details how to properly find the camera matrix, distortion matrix, and how to optimize those matrices for further operations regarding the pose. The camera matrix and distortion matrix values stored in the xmlrpc server on the GitHub are for the PointGrey camera installed in Percy for the 2019 Robosub Competition. Key items to note for calibration:
+OpenCV provides an opensource script for calibrating the cameras in Python which can be found here: https://docs.opencv.org/master/dc/dbb/tutorial_py_calibration.html. 
+
+This page details how to properly find the camera matrix, distortion matrix, and how to optimize those matrices for further operations regarding the pose. The camera matrix and distortion matrix values stored in the xmlrpc server on the GitHub are for the PointGrey camera installed in Percy for the 2019 Robosub Competition. Key items to note for calibration:
 
 1. The more images used for calibrating, the more accurate the calibration becomes. Around 35-50 images were taken and used everytime Mechatronics team members ran a calibration for the 2019 Competition, as opposed to the 10 images OpenCV recommends.
 
