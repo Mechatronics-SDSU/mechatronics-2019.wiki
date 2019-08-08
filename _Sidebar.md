@@ -3,7 +3,7 @@
 - [Software Architecture](https://github.com/Mechatronics-SDSU/mechatronics-2019/wiki/Software-Architecture)
 - [Operating Perseverance](https://github.com/Mechatronics-SDSU/mechatronics-2019/wiki/How-to-Operate-Perseverance)
 - [Sensors]()
-  - [Backpland/SIB]()
+  - [Backplane/SIB]()
   - [Sparton AHRS]()
   - [Nortek DVL]()
 - [Computer Vision]()
