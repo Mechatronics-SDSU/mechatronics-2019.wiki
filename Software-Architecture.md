@@ -17,4 +17,4 @@ The on-board system comprises of four main sub-systems: Sensor Driver, Mission C
 
 ![](https://github.com/Mechatronics-SDSU/mechatronics-2019/blob/master/doc/images/General_Software_Organization.png)
 
-
+The primary systems of the vehicle communicate using the MechOS library, which you can learn more about by visiting the [MechOS Github](https://github.com/Mechatronics-SDSU/MechOS).
