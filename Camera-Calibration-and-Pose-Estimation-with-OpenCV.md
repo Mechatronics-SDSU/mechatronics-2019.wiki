@@ -26,7 +26,7 @@ ret is a boolean variable which specifies whether or not you have a value. rvec 
 
 Setting 3-D points basically amounts to creating a 2-D numpy array, where each sub array is a numpy array of three elements: an object's x-coordinate in 3-D space, y-coordinate in 3-D space, and z-coordinate in 3-D space. Typically for pose estimation problems, the object is treated as a 2-D object by looking at it facing forward, and all z-coordinates are set to zeros. Exceptions may exist, where parts of the object are further pushed back than the rest, but these cases are rare and it is better to avoid them. Usually, the origin point, (0,0) is set either in the top left corner of the object, or the dead center. For the 2019 RoboSub competition, they were typically set in the center. An example of setting 3-D objects for the 4 inch by 4 inch square shown below would be:
 
-![Example Square](https://github.com/Mechatronics-SDSU/mechatronics-2019/blob/master/doc/images/square.png)
+![Example Square](https://github.com/Mechatronics-SDSU/mechatronics-2019/blob/master/doc/images/square.jpg)
 
 ```python
 object_points = np.array([[-2.0, -2.0, 0.0], [-2.0, 2.0, 0.0], [0.0, 0.0, 0.0], [2.0, -2.0, 0.0], [2.0, 2.0, 0.0]])
