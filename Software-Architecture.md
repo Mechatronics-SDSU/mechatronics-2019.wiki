@@ -18,3 +18,5 @@ The on-board system comprises of four main sub-systems: Sensor Driver, Mission C
 ![](https://github.com/Mechatronics-SDSU/mechatronics-2019/blob/master/doc/images/General_Software_Organization.png)
 
 The primary systems of the vehicle communicate using the MechOS library, which you can learn more about by visiting the [MechOS Github](https://github.com/Mechatronics-SDSU/MechOS). The great part about MechOS is the modularity it provides in the system architecture. Each of the core sub-systems (which is typically an executable) of vehicle can be considered as a Node in a Node network. All the nodes in the network are independent systems that can communicate to each other over messaging topics. This is exactly the how the vehicle Perseverance is designed. The Navigation Controller, Sensor Driver, Mission Commander, Vision, and GUI components are separate (isolated) nodes that communicate to each other via a publisher/subscriber network that uses TCP and UDP BSD sockets as the back-end communication layer.
+
+![](https://github.com/Mechatronics-SDSU/mechatronics-2019/blob/master/doc/images/MechOS_Node_Network.png)
